@@ -48,7 +48,6 @@ def _geocode_city(city_name):
     if not results:
         return None, None, None
 
-    # Prefer a match in India if present, otherwise take the top geocoded match
     top = next((r for r in results if r.get("country_code") == "IN"), results[0])
     label = ", ".join(
         p for p in [top.get("name"), top.get("admin1"), top.get("country")] if p
@@ -93,7 +92,6 @@ def get_city_aqi(city):
     if not clean_city:
         return json.dumps({"city": city, "error": "City name cannot be empty."})
 
-    # Tier 1: WAQI ground-station lookup
     if AQICN_TOKEN:
         try:
             resp = requests.get(
